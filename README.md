@@ -94,14 +94,38 @@ The SQL logic tests transpile the BigQuery SQL in `sql/` to DuckDB, run it on a 
 synthetic sample, and check that the Severe-days answer matches a separate plain-Python
 implementation of the dictionary rules. The real-data check is `tests/cloud_smoke_test.sh`.
 
+## Real-data results
+
+From `tests/cloud_smoke_test.sh --with-forecast`, run in Cloud Shell on 12 Dec 2026 against the full Zenodo file:
+
+| Check | Result |
+|---|---|
+| Rows loaded | 299,940 city-days (from 299,974 raw rows; 34 duplicates dropped, 0 bad dates or AQI values) |
+| Coverage | 277 cities, 1 May 2015 to 31 Dec 2023 |
+| Raw header mapping | All six columns recognised (`City`, `date`, `Index Value`, `Air Quality`, `Prominent Pollutant`, `No. Stations`) |
+| Printed category vs CPCB range | 268 days differ; the view re-derives the category from `aqi` (RULE-CAT-01) |
+| ARIMA_PLUS training | 5 city models in about 11 seconds |
+
+**The demo question, answered with the dictionary rules** (`sql/03_severe_day_queries.sql`):
+
+> Delhi had **8 Severe days** (AQI ≥ 401) in winter 2022 (1 Nov 2022 – 28 Feb 2023),
+> out of 120 bulletin days in 120 calendar days. PM2.5 was a prominent pollutant on all 8;
+> PM10 was also listed on 3 of them.
+
+**What the forecast missed:** the 60-day back-test for Bengaluru stayed near 55–70 AQI for
+13–15 Nov 2023, while the bulletins show 148–172 (Moderate), outside the 90% interval.
+Diwali was on 12 Nov 2023. A one-off festival spike is exactly what a plain seasonal
+model can't see; adding a holiday calendar to the model is the next experiment.
+
 ## The before and after
 
 | | Without the dictionary | With the dictionary |
 |---|---|---|
-| Winter dates | *(add your screenshot)* | Nov 1 – end of Feb (RULE-SEASON-01) |
+| Winter dates | *(add your screenshot)* | 1 Nov – end of Feb (RULE-SEASON-01) |
 | Severe threshold | *(add your screenshot)* | AQI ≥ 401 (RULE-CAT-02) |
 | Multi-pollutant days | *(add your screenshot)* | Split and counted per pollutant (RULE-POL-01) |
-| Missing days | *(add your screenshot)* | Reported as coverage (RULE-GAP-02) |
+| Missing days | *(add your screenshot)* | Reported as coverage: 120 of 120 days (RULE-GAP-02) |
+| Answer | *(add your screenshot)* | 8 Severe days; PM2.5 on all 8, PM10 on 3 |
 
 ## Cost and cleanup
 

@@ -1,0 +1,5 @@
+# Notebook runtime (BigQuery Studio / Colab Enterprise already has these)
+google-cloud-bigquery>=3.25.0
+db-dtypes>=1.3.0
+pandas>=2.2.0
+matplotlib>=3.9.0

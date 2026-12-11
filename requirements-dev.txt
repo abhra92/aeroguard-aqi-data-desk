@@ -1,0 +1,3 @@
+# Only for running tests/test_local.py's SQL logic tests offline
+sqlglot>=25.0.0
+duckdb>=1.0.0

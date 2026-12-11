@@ -1,0 +1,10 @@
+AeroGuard Data Desk
+Copyright 2026 Abhrajyoti Dhara
+
+This project builds on "Project 1: Agents for Data Scientists on Gemini"
+(https://github.com/AbiramiSukumaran/project-01-data-science-agent),
+licensed under the Apache License 2.0. The Skill format, tutor rules and parts
+of the infra scripts are adapted from that repository.
+
+Air-quality data: "Air Quality Index for Indian Cities 2015-2023",
+Zenodo record 11146316, licensed CC BY 4.0. See data/DATA_LICENSE.md.
